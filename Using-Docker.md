@@ -42,6 +42,8 @@ For launching a cooked app, go to your projet folder with `cd ~/Projects/example
 
 #### Create and Seed Database
 
+**Attention** The app must be up to seed data !
+
 For first launch, you will create the base database and seed id. If you are linux based developper, just use `./cook-db` and `./cook-seed`,else : 
 
     # Create the database
