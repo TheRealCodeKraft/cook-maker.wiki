@@ -39,3 +39,12 @@ For launching a cooked app, go to your projet folder with `cd ~/Projects/example
     ./cook-up
     # OR
     docker-compose up
+
+#### Create and Seed Database
+
+For first launch, you will create the base database and seed id. If you are linux based developper, just use `./cook-db` and `./cook-seed`,else : 
+
+    # Create the database
+    docker-compose run api rake db:migrate
+    # Seed the database
+    docker-compose run api rake db:seed
