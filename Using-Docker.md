@@ -20,3 +20,21 @@ If you are linux based developper, you can just run `./cook-maker/docker/cook -a
     # where APPNAME is the name of your application
 
 It will results on a directory called with your app name (e.g. __example__) containing two folders named **api** and **frontend**.
+
+### Launch app
+
+For launching a cooked app, go to your projet folder with `cd ~/Projects/example` and then : 
+
+#### Build it
+
+    # Build dockers containers
+    ./cook-build
+    # OR
+    docker-compose build
+
+#### Launch it
+
+    # Launch the whole app
+    ./cook-up
+    # OR
+    docker-compose up
