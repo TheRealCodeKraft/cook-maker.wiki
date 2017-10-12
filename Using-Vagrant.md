@@ -17,7 +17,7 @@ Wait for installation (it take time !) and then go in box
     # Connecting to box
     vssh
 
-## CREATE A SKELETON APPLICATION
+### CREATE A SKELETON APPLICATION
 
 #### WORKING EXAMPLE
 
@@ -34,16 +34,16 @@ You want to give another name than 'example' to your project and some descriptio
     ./cook-maker/cook -a <app_name> -d "<app_description>" -v <client_lib_version>
     # where client_lib_version is the react frontend library version you want to use
 
-## DROP AN APPLICATION
+### DROP AN APPLICATION
 
 You have tested example and want to remove all files and data properly :
 
-### EXAMPLE APP
+#### EXAMPLE APP
 
     # Drop the application named *example*
     ./cook-maker/drop-example
 
-### YOUR OWN APP
+#### YOUR OWN APP
 
     # Drop the application named with the parameter
     ./cook-maker/drop -a <app_name>
