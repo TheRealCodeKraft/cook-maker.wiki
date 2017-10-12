@@ -11,8 +11,12 @@ The generated code provides base features such as :
 
 ![Features](https://github.com/TheRealCodeKraft/cook-maker/raw/master/docs/images/features.png)
 
-## WHAT IT PRODUCES ?
+## WHAT IT PRODUCES
 
 **Cook-maker** will provide a full-stack application composed by an API (Rails bases) and a frontend (React based) communicating all together. The data managment is based on a postgresql database.
 
 ![Light Architecture](https://github.com/TheRealCodeKraft/cook-maker/raw/master/docs/images/arch_light.png)
+
+## HOW TO USE
+
+The much better approach to use the CodeKraft Cook-maker is to use the docker system. Just follow this link to get started : [Generate App With Docker](https://github.com/TheRealCodeKraft/cook-maker/wiki/Using-Docker)
