@@ -18,3 +18,5 @@ If you are linux based developper, you can just run `./cook-maker/docker/cook -a
     # Run the cook maker
     docker run -it -v $(pwd):/build -e name=APPNAME --name cook-maker-APPNAME cook-maker
     # where APPNAME is the name of your application
+
+It will results on a directory called with your app name (e.g. __example__) containing two folders named **api** and **frontend**.
