@@ -1,22 +1,74 @@
 # CODEKRAFT COOK MAKER
 
-**CodeKraft Cook-maker** is a full ruby/react stack to provide an easy to install dev environment. It provides a **Ruby/Rails/Grape based API** and a **full React base Client**.
+## Using Docker
 
-## FEATURES
+### Quick install and example creation
 
-The generated code provides base features such as : 
-* **User management** : features set of users management providing sign-in, sign-up, login, logout, forgot password functionnalities. 
-* **Heavy light CMS** : base content management system that could be overload as well. 
-* **A highly configurable architecture** : for developpers being able to focus on the features development.
+    # Cloning Cook Maker locally
+    git clone git@github.com:TheRealCodeKraft/cook-maker
+    # Cook a new example app
+    ./cook-maker/docker/cook -a example
+    # Go to the fresh example folder 
+    cd example
+    # Build the example app
+    ./cook-build
+    # Launch the example app
+    ./cook-up
+    # 
+    ./cook-db
+    ./cook-seed
 
-![Features](https://github.com/TheRealCodeKraft/cook-maker/raw/master/docs/images/features.png)
+### Clone the repo
 
-## WHAT IT PRODUCES
+    # Cloning Cook Maker locally
+    git clone git@github.com:TheRealCodeKraft/cook-maker
 
-**Cook-maker** will provide a full-stack application composed by an API (Rails bases) and a frontend (React based) communicating all together. The data managment is based on a postgresql database.
+### Create a fresh app
 
-![Light Architecture](https://github.com/TheRealCodeKraft/cook-maker/raw/master/docs/images/arch_light.png)
+If you are linux based developper, you can just run `./cook-maker/docker/cook -a example` to cook an app called __example__, else : 
 
-## HOW TO USE
+    # Build the docker image
+    docker build -t cook-maker /path_to_cook-maker/docker
+    # Go to your projet base camp
+    cd ~/Projects
+    # Run the cook maker
+    docker run -it -v $(pwd):/build -e name=example --name cook-maker-example cook-maker
 
-The much better approach to use the CodeKraft Cook-maker is to use the docker system. Just follow this link to get started : [Generate App With Docker](https://github.com/TheRealCodeKraft/cook-maker/wiki/Using-Docker)
+Just replace **example** with your own app name.
+
+It will results on a directory called with your app name (e.g. __example__) containing two folders named **api** and **frontend**.
+
+### Launch app
+
+For launching a cooked app, go to your projet folder with `cd ~/Projects/example` and then : 
+
+#### Build it
+
+    # Build dockers containers
+    ./cook-build
+    # OR
+    docker-compose build
+
+#### Launch it
+
+    # Launch the whole app
+    ./cook-up
+    # OR
+    docker-compose up
+
+#### Create and Seed Database
+
+**Attention** The app must be up to create and seed database !
+
+For first launch, you will create the base database and seed id. If you are linux based developper, just use `./cook-db` and `./cook-seed`,else : 
+
+    # Create the database
+    docker-compose run api rake db:migrate
+    # Seed the database
+    docker-compose run api rake db:seed
+
+#### Accessing the front
+
+You will be now able to connect on [http://localhost:3002](http://localhost:3002).
+
+A default admin user is set up. You can find the defaut data in `api/.codekraftrc`.
