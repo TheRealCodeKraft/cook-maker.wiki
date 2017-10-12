@@ -50,3 +50,7 @@ For first launch, you will create the base database and seed id. If you are linu
     docker-compose run api rake db:migrate
     # Seed the database
     docker-compose run api rake db:seed
+
+#### Accessing the front
+
+You will be now able to connect on [http://localhost:3002](http://localhost:3002).
