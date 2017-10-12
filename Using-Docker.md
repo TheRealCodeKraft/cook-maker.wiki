@@ -2,6 +2,22 @@
 
 ## Using Docker
 
+### Quick install and example creation
+
+    # Cloning Cook Maker locally
+    git clone git@github.com:TheRealCodeKraft/cook-maker
+    # Cook a new example app
+    ./cook-maker/docker/cook -a example
+    # Go to the fresh example folder 
+    cd example
+    # Build the example app
+    ./cook-build
+    # Launch the example app
+    ./cook-up
+    # 
+    ./cook-db
+    ./cook-seed
+
 ### Clone the repo
 
     # Cloning Cook Maker locally
@@ -54,3 +70,5 @@ For first launch, you will create the base database and seed id. If you are linu
 #### Accessing the front
 
 You will be now able to connect on [http://localhost:3002](http://localhost:3002).
+
+A default admin user is set up. You can find the defaut data in `api/.codekraftrc`.
