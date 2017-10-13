@@ -2,6 +2,14 @@
 
 ## Using Docker
 
+The Docker Cook Maker produces 4 containers via docker-compose : 
+* **postgres** : the postgres container providing full access to a local postgres database
+* **redis** : the redis container providing full access to a local redis database
+* **api** : the container in charge to execute the rails server for the generated api
+* **frontend** : the container in charge to execute de node server for the generated frontend
+
+![Docker Compose](https://github.com/TheRealCodeKraft/cook-maker/raw/master/docs/images/docker-compose.png)
+
 ### Quick install and example creation
 
     # Cloning Cook Maker locally
