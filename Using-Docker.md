@@ -22,7 +22,8 @@ The Docker Cook Maker produces 4 containers via docker-compose :
     ./cook-build
     # Launch the example app
     ./cook-up
-    # 
+
+    # In another session (app must run)
     ./cook-db
     ./cook-seed
 
