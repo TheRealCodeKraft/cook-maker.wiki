@@ -12,6 +12,8 @@ The Docker Cook Maker produces 4 containers via docker-compose :
 
 ### Quick install and example creation
 
+For a first install or an example test, just follow this commands.
+
     # Cloning Cook Maker locally
     git clone git@github.com:TheRealCodeKraft/cook-maker
     # Cook a new example app
