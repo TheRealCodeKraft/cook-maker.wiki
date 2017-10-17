@@ -19,14 +19,15 @@ The Docker Cook Maker produces 4 containers via docker-compose :
     # Go to the fresh example folder 
     cd example
     # Build the example app
-    ./scripts/cook-build
+    ./tools/cook-build
     # Launch the example app
-    ./scripts/cook-up
-
-    # In another session (app must run)
-    cd example
+    ./tools/cook-up
+    # Create db Schema
     ./scripts/cook-db
+    # Seed the database
     ./scripts/cook-seed
+
+After that, just connect to [http://localhost:3002](http://localhost:3002) and magic will appear !
 
 ### Clone the repo
 
