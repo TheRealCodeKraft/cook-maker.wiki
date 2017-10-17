@@ -23,18 +23,21 @@ The Docker Cook Maker produces 4 containers via docker-compose :
     # Launch the example app
     ./tools/cook-up
     # Create db Schema
-    ./scripts/cook-db
+    ./tools/cook-db
     # Seed the database
-    ./scripts/cook-seed
+    ./tools/cook-seed
 
-After that, just connect to [http://localhost:3002](http://localhost:3002) and magic will appear !
+After that, just co
+nnect to [http://localhost:3002](http://localhost:3002) and magic will appear !
 
-### Clone the repo
+### Step by Step install
+
+#### Clone the repo
 
     # Cloning Cook Maker locally
     git clone git@github.com:TheRealCodeKraft/cook-maker
 
-### Create a fresh app
+#### Create a fresh app
 
 If you are linux based developper, you can just run `./cook-maker/docker/cook -a example` to cook an app called __example__, else : 
 
@@ -49,25 +52,25 @@ Just replace **example** with your own app name.
 
 It will results on a directory called with your app name (e.g. __example__) containing two folders named **api** and **frontend**.
 
-### Launch app
+#### Launch app
 
 For launching a cooked app, go to your projet folder with `cd ~/Projects/example` and then : 
 
-#### Build it
+##### Build it
 
     # Build dockers containers
     ./cook-build
     # OR
     docker-compose build
 
-#### Launch it
+##### Launch it
 
     # Launch the whole app
     ./cook-up
     # OR
     docker-compose up
 
-#### Create and Seed Database
+##### Create and Seed Database
 
 **Attention** The app must be up to create and seed database !
 
@@ -78,7 +81,7 @@ For first launch, you will create the base database and seed id. If you are linu
     # Seed the database
     docker-compose run api rake db:seed
 
-#### Accessing the front
+##### Accessing the front
 
 You will be now able to connect on [http://localhost:3002](http://localhost:3002).
 
