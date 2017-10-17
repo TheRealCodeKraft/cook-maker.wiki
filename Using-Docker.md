@@ -19,13 +19,14 @@ The Docker Cook Maker produces 4 containers via docker-compose :
     # Go to the fresh example folder 
     cd example
     # Build the example app
-    ./cook-build
+    ./scripts/cook-build
     # Launch the example app
-    ./cook-up
+    ./scripts/cook-up
 
     # In another session (app must run)
-    ./cook-db
-    ./cook-seed
+    cd example
+    ./scripts/cook-db
+    ./scripts/cook-seed
 
 ### Clone the repo
 
