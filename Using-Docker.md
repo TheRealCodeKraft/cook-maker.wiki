@@ -39,7 +39,7 @@ For a first install or an example test, just follow this commands.
     # Build the example app
     ./tools/cook-build
     # Launch the example app
-    ./tools/cook-up
+    ./tools/cook-up -d
     # Create db Schema
     ./tools/cook-db
     # Seed the database
