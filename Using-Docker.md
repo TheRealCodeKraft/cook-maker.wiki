@@ -14,36 +14,42 @@ The Docker Cook Maker produces 4 containers via docker-compose :
 
 For linux based developpers, we need to give access to docker for non-root user. Either you will need to add `sudo` to all of the commands below. 
 
-    # Add the docker group if it doesn't already exist
-    sudo groupadd docker
-    # Add the connected user "$USER" to the docker group. Change the user name to match your preferred user if 
-    # you do not want to use your current user
-    sudo gpasswd -a $USER docker
+```bash
+# Add the docker group if it doesn't already exist
+sudo groupadd docker
+# Add the connected user "$USER" to the docker group. Change the user name to match your preferred user if 
+# you do not want to use your current user
+sudo gpasswd -a $USER docker
+```
 
 Either do a `newgrp docker` or log out/in to activate the changes to groups.
 
 You can test if all is ok by running : 
 
-    docker run hello-world
+```bash
+docker run hello-world
+```
 
 ### Quick install and example creation
 
 For a first install or an example test, just follow this commands.
 
-    # Cloning Cook Maker locally
-    git clone https://github.com/TheRealCodeKraft/cook-maker
-    # Cook a new example app
-    ./cook-maker/docker/cook -a example
-    # Go to the fresh example folder 
-    cd example
-    # Build the example app
-    ./tools/cook-build
-    # Launch the example app
-    ./tools/cook-up -d
-    # Create db Schema
-    ./tools/cook-db
-    # Seed the database
-    ./tools/cook-seed
+```bash
+# Cloning Cook Maker locally
+git clone https://github.com/TheRealCodeKraft/cook-maker
+# Cook a new example app
+./cook-maker/docker/cook -a example
+# Go to the fresh example folder 
+cd example
+# Build the example app
+./tools/cook-build
+# Launch the example app
+./tools/cook-up -d
+# Create db Schema
+./tools/cook-db
+# Seed the database
+./tools/cook-seed
+```
 
 After that, just connect to [http://localhost:3002](http://localhost:3002) and magic will appear !
 
@@ -51,19 +57,27 @@ After that, just connect to [http://localhost:3002](http://localhost:3002) and m
 
 #### Clone the repo
 
-    # Cloning Cook Maker locally
-    git clone https://github.com/TheRealCodeKraft/cook-maker
+```bash
+# Cloning Cook Maker locally
+git clone https://github.com/TheRealCodeKraft/cook-maker
+```
 
 #### Create a fresh app
 
-    # Build the docker image
-    ./cook-maker/docker/cook -a example
-    OR
-    docker build -t cook-maker /path_to_cook-maker/docker
-    # Go to your projet base camp
-    cd ~/Projects
-    # Run the cook maker
-    docker run -it -v $(pwd):/build -e name=example --name cook-maker-example cook-maker
+```bash
+# Build the docker image
+./cook-maker/docker/cook -a example
+```
+
+or
+
+```bash
+docker build -t cook-maker /path_to_cook-maker/docker
+# Go to your projet base camp
+cd ~/Projects
+# Run the cook maker
+docker run -it -v $(pwd):/build -e name=example --name cook-maker-example cook-maker
+```
 
 Just replace **example** with your own app name.
 
@@ -75,17 +89,29 @@ For launching a cooked app, go to your projet folder with `cd ~/Projects/example
 
 ##### Build it
 
-    # Build dockers containers
-    ./tools/cook-build
-    # OR
-    docker-compose -f tools/docker-compose.yml build
+```bash
+# Build dockers containers
+./tools/cook-build
+```
+
+or
+
+```bash
+docker-compose -f tools/docker-compose.yml build
+```
 
 ##### Launch it
 
-    # Launch the whole app
-    ./tools/cook-up
-    # OR
-    docker-compose -f tools/docker-compose.yml up
+```bash
+# Launch the whole app
+./tools/cook-up
+```
+
+or
+
+```bash
+docker-compose -f tools/docker-compose.yml up
+```
 
 ##### Create and Seed Database
 
@@ -93,15 +119,27 @@ For launching a cooked app, go to your projet folder with `cd ~/Projects/example
 
 For first launch, you will create the base database and seed id. If you are linux based developper, just use `./cook-db` and `./cook-seed`,else : 
 
-    # Create the database
-    ./tools/cook-db
-    # OR
-    docker-compose -f tools/docker-compose.yml run api rake db:migrate
+```bash
+# Create the database
+./tools/cook-db
+```
 
-    # Seed the database
-    ./tools/cook-seed
-    # OR    
-    docker-compose -f tools/docker-compose.yml run api rake db:seed
+or
+
+```bash
+docker-compose -f tools/docker-compose.yml run api rake db:migrate
+```
+
+```bash
+# Seed the database
+./tools/cook-seed
+```
+
+or    
+
+```
+docker-compose -f tools/docker-compose.yml run api rake db:seed
+```
 
 ##### Accessing the front
 
